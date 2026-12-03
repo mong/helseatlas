@@ -33,6 +33,7 @@ yarn-error.log*
 .env*.local*
 !.env.local-db
 .env.production-db
+.npmrc.local
 
 # vercel
 .vercel
