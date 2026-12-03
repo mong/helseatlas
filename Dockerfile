@@ -13,11 +13,10 @@ WORKDIR /app
 
 COPY package.json .npmrc pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN --mount=type=secret,id=github_token,required=true \
-    printf '//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/github_token)" > /tmp/npmrc && \
-    NPM_CONFIG_USERCONFIG=/tmp/npmrc pnpm i --frozen-lockfile && \
-    rm /tmp/npmrc
+RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
+    pnpm config set "//npm.pkg.github.com/:_authToken" "${GITHUB_TOKEN}"
 
+RUN  pnpm i --frozen-lockfile
 # Rebuild the source code only when needed
 FROM base AS builder
 WORKDIR /app
