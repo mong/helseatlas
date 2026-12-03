@@ -6,21 +6,11 @@ Utviklingsversjonen av web-appen blir kontinuerlig distribuert fra main-grenen t
 
 ## Kjør lokalt
 
-GitHub Packages-tokenet med lesetilgang til `@mong/material-ui` må ligge i `.npmrc.local`, i dette formatet:
-
-```
-//npm.pkg.github.com/:_authToken=your-auth-token
-```
-
 Installer pakker slik:
 
 ```bash
-NPM_CONFIG_USERCONFIG=.npmrc.local pnpm install
+pnpm install
 ```
-
-CI bruker Actions sin innebygde `GITHUB_TOKEN` for å installere pakken. Gi
-`helseatlas`-repositoryet tilgang under pakkens **Package settings → Manage
-Actions access**.
 
 Start en local PostgreSQL-server med docker:
 
