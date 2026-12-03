@@ -6,16 +6,10 @@ Utviklingsversjonen av web-appen blir kontinuerlig distribuert fra main-grenen t
 
 ## Kjør lokalt
 
-GitHub Packages-tokenet for den private `@mong/material-ui`-pakken må ligge i `.npmrc.local`, i dette formatet:
-
-```
-//npm.pkg.github.com/:_authToken=your-auth-token
-```
-
-Så kan pakker installeres slik:
+Installer pakker slik:
 
 ```bash
-NPM_CONFIG_USERCONFIG=.npmrc.local pnpm install
+pnpm install
 ```
 
 Start en local PostgreSQL-server med docker:

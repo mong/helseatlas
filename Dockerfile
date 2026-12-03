@@ -13,10 +13,7 @@ WORKDIR /app
 
 COPY package.json .npmrc pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN --mount=type=secret,id=node_auth_token,env=NODE_AUTH_TOKEN \
-    pnpm config set "//npm.pkg.github.com/:_authToken" "${NODE_AUTH_TOKEN}"
-
-RUN  pnpm i --frozen-lockfile
+RUN pnpm i --frozen-lockfile
 
 # Rebuild the source code only when needed
 FROM base AS builder
