@@ -18,6 +18,10 @@ Installer pakker slik:
 NPM_CONFIG_USERCONFIG=.npmrc.local pnpm install
 ```
 
+CI bruker Actions sin innebygde `GITHUB_TOKEN` for å installere pakken. Gi
+`helseatlas`-repositoryet tilgang under pakkens **Package settings → Manage
+Actions access**.
+
 Start en local PostgreSQL-server med docker:
 
 ```bash
