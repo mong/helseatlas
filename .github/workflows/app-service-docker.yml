@@ -38,12 +38,11 @@ jobs:
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           file: ./Dockerfile
-          build-args: |
-            SKIP_CMS_PRERENDER=${{ github.event_name == 'pull_request' }}
           secrets: |
-            "payload_secret=${{ github.event_name != 'pull_request' && secrets.PAYLOAD_SECRET || '' }}"
-            "preview_secret=${{ github.event_name != 'pull_request' && secrets.PREVIEW_SECRET || '' }}"
-            "postgres_uri=${{ github.event_name != 'pull_request' && secrets.POSTGRES_URI || '' }}"
+            "mongo_uri=${{ secrets.MONGO_URI }}"
+            "payload_secret=${{ secrets.PAYLOAD_SECRET }}"
+            "preview_secret=${{ secrets.PREVIEW_SECRET }}"
+            "postgres_uri=${{ secrets.POSTGRES_URI }}"
             "github_token=${{ secrets.GITHUB_TOKEN }}"
   deploy:
     runs-on: ubuntu-latest

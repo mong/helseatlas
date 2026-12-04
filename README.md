@@ -4,10 +4,6 @@ Dette er repositoriet for web-appen som viser sidene til helseatlas.
 
 Utviklingsversjonen av web-appen blir kontinuerlig distribuert fra main-grenen til Microsoft Azure, og nettsiden finnes på https://analyser.skde.no.
 
-Docker-bygg for pull requests hopper over forhåndsgenerering av CMS-sider og
-trenger derfor ikke produksjonsdatabasen eller Payload-hemmeligheter. Disse
-byggene publiseres ikke; bygg fra main forhåndsgenererer sidene som før.
-
 ## Kjør lokalt
 
 Installer pakker slik:

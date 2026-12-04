@@ -29,13 +29,12 @@ COPY . .
 # ENV NEXT_TELEMETRY_DISABLED 1
 
 ARG NEXT_PUBLIC_SERVER_URL="https://analyser.skde.no"
-ARG SKIP_CMS_PRERENDER=false
 
 RUN \
     --mount=type=secret,id=payload_secret,env=PAYLOAD_SECRET \
     --mount=type=secret,id=preview_secret,env=PREVIEW_SECRET \
     --mount=type=secret,id=postgres_uri,env=POSTGRES_URI \
-    SKIP_CMS_PRERENDER="$SKIP_CMS_PRERENDER" pnpm run build
+    pnpm run build
 
 # Production image, copy all the files and run next
 FROM base AS runner

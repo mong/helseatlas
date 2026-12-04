@@ -27,7 +27,7 @@ export const revalidate = 60;
 
 
 export async function generateStaticParams() {
-  if (process.env.NODE_ENV === 'development' || process.env.SKIP_CMS_PRERENDER === 'true') return [];
+  if (process.env.NODE_ENV === 'development') return [];
 
   const payload = await getPayload({ config: configPromise })
   return (await Promise.all((["en", "no"] as Lang[]).map(async (lang) =>
