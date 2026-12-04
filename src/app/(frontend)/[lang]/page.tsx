@@ -21,6 +21,7 @@ export const revalidate = 60;
 
 export const dynamicParams = false;
 export async function generateStaticParams() {
+  if (process.env.SKIP_CMS_PRERENDER === 'true') return [];
   return [{ lang: "no" }, { lang: "en" }] as { lang: Lang }[];
 }
 

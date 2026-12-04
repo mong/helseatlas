@@ -61,7 +61,7 @@ const buildTocData = (content: (SerializedBlockNode<ResultBoxBlockProps> | Seria
 
 
 export async function generateStaticParams() {
-  if (process.env.NODE_ENV === 'development') return [];
+  if (process.env.NODE_ENV === 'development' || process.env.SKIP_CMS_PRERENDER === 'true') return [];
 
   const payload = await getPayload({ config: configPromise })
   return (await Promise.all((["en", "no"] as Lang[]).map(async (lang) =>
