@@ -284,7 +284,7 @@ importers:
         version: 4.0.0(@react-spring/web@10.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@zumer/snapdom':
         specifier: ^3.1.1
-        version: 3.8.3
+        version: 3.9.0
       d3-array:
         specifier: 3.2.5
         version: 3.2.5
@@ -2912,8 +2912,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@zumer/snapdom@3.8.3':
-    resolution: {integrity: sha512-WW/T0i3S2pYqjzLOsBrOO/lTaHGS/EEu1DQyC+XCWpR+N7sBxlOmWLwy35GAuH29UA37GC1nv7kOgvrKLe8bJg==}
+  '@zumer/snapdom@3.9.0':
+    resolution: {integrity: sha512-HHYZUCNV2KZtfPtkKEPEE2/JA8XePMqUioDCNdEjntL4DGWtSDOAtX27O0SRx1oENaQpP90JXxgrNE5nxnY52Q==}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -8015,7 +8015,7 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@zumer/snapdom@3.8.3': {}
+  '@zumer/snapdom@3.9.0': {}
 
   accepts@2.0.0:
     dependencies:
